@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@local/soccer-guess</title>
+<meta name="description" content="Guess the footballer from clues — a playable soccer game for DeepSeek Harness.">
+<style>
+
+:root {
+  color-scheme: light dark;
+  --dsw-alias-bg-base: #f6f7f9;
+  --dsw-alias-bg-page-primary: #f6f7f9;
+  --dsw-alias-bg-l0: #eceef2;
+  --dsw-alias-bg-layer-0: #eceef2;
+  --dsw-alias-bg-layer-1: #ffffff;
+  --dsw-alias-bg-layer-2: #e8ebf0;
+  --dsw-alias-label-primary: #1c2025;
+  --dsw-alias-label: #1c2025;
+  --dsw-alias-label-secondary: #57606a;
+  --dsw-alias-text-primary: #1c2025;
+  --dsw-alias-text-l1: #1c2025;
+  --dsw-alias-text-l2: #57606a;
+  --dsw-alias-text-l3: #8b949e;
+  --dsw-alias-text-main: #1c2025;
+  --dsw-alias-text-tertiary: #57606a;
+  --dsw-alias-text-strong: #1c2025;
+  --dsw-alias-fg-default: #1c2025;
+  --dsw-alias-fg-1: #1c2025;
+  --dsw-alias-fg-primary: #1c2025;
+  --dsw-alias-border-l1: #d8dde3;
+  --dsw-alias-border: #d8dde3;
+  --dsw-alias-border-l2: #0000001a;
+  --dsw-alias-accent: #4176e6;
+  --dsw-alias-brand-primary: #0f1115;
+  --dsw-alias-state-error-primary: #ec1313;
+  --dsw-alias-state-success-primary: #22c55e;
+  --dsw-alias-state-warn-primary: #f59e0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dsw-alias-bg-base: #0f1115;
+    --dsw-alias-bg-page-primary: #0f1115;
+    --dsw-alias-bg-l0: #15181d;
+    --dsw-alias-bg-layer-0: #15181d;
+    --dsw-alias-bg-layer-1: #1c2026;
+    --dsw-alias-bg-layer-2: #232830;
+    --dsw-alias-label-primary: #e6edf3;
+    --dsw-alias-label: #e6edf3;
+    --dsw-alias-label-secondary: #8b949e;
+    --dsw-alias-text-primary: #e6edf3;
+    --dsw-alias-text-l1: #e6edf3;
+    --dsw-alias-text-l2: #8b949e;
+    --dsw-alias-text-l3: #6e7681;
+    --dsw-alias-text-main: #e6edf3;
+    --dsw-alias-text-tertiary: #8b949e;
+    --dsw-alias-text-strong: #e6edf3;
+    --dsw-alias-fg-default: #e6edf3;
+    --dsw-alias-fg-1: #e6edf3;
+    --dsw-alias-fg-primary: #e6edf3;
+    --dsw-alias-border-l1: #2d333b;
+    --dsw-alias-border: #2d333b;
+    --dsw-alias-border-l2: #ffffff1f;
+    --dsw-alias-accent: #5686fe;
+    --dsw-alias-brand-primary: #f9fafb;
+    --dsw-alias-state-error-primary: #f25a5a;
+    --dsw-alias-state-success-primary: #22c55e;
+    --dsw-alias-state-warn-primary: #f59e0b;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.pp-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-bg-layer-1);
+}
+.pp-bar-icon { width: 22px; height: 22px; display: inline-flex; flex: none; }
+.pp-bar-icon svg { width: 22px; height: 22px; display: block; }
+.pp-bar-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-bar-spacer { margin-left: auto; }
+.pp-install {
+  background: var(--dsw-alias-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pp-gh { color: var(--dsw-alias-label-secondary); font-size: 13px; text-decoration: none; white-space: nowrap; }
+.pp-gh:hover { color: var(--dsw-alias-label-primary); }
+#pp-game { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
+.pp-error { padding: 32px 24px; color: var(--dsw-alias-label-secondary); font-size: 14px; line-height: 1.6; }
+.pp-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+.pp-modal[hidden] { display: none; }
+.pp-modal-card {
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 12px;
+  width: min(480px, 100%);
+  max-height: 80vh;
+  overflow: auto;
+}
+.pp-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  font-weight: 600;
+}
+.pp-modal-close { background: none; border: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--dsw-alias-label-secondary); padding: 0 4px; }
+.pp-modal-body { padding: 14px 16px 18px; }
+.pp-modal-body ol { margin: 8px 0 12px; padding-left: 22px; }
+.pp-modal-body pre { background: var(--dsw-alias-bg-layer-2); border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 10px 0; }
+.pp-modal-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; word-break: break-all; }
+.pp-modal-body .pp-muted { color: var(--dsw-alias-label-secondary); font-size: 13px; }
+.pp-modal-body a { color: var(--dsw-alias-accent); }
+</style>
+</head>
+<body>
+<div class="pp-bar">
+<span class="pp-bar-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#1f9d55"/>
+  <circle cx="32" cy="32" r="18" fill="#ffffff"/>
+  <path d="M32 20l7.6 5.5-2.9 9h-9.4l-2.9-9z" fill="#17324d"/>
+  <path d="M32 14v6M18.5 24.5l5 3.6M45.5 24.5l-5 3.6M23.5 44l3.1-4.3M40.5 44l-3.1-4.3" stroke="#17324d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <path d="M14 32h6M44 32h6M20 48a24 24 0 0 0 24 0M20 16a24 24 0 0 1 24 0" stroke="#17324d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg></span>
+<span class="pp-bar-title">@local/soccer-guess</span>
+<span class="pp-bar-spacer"></span>
+<a class="pp-gh" href="../index.html">Workspace ↩</a>
+<button class="pp-install" id="pp-install" type="button">Install in DeepSeek Harness</button>
+<a class="pp-gh" href="https://github.com/anvo007/soccer-guess" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+<div id="pp-game"></div>
+<div class="pp-modal" id="pp-modal" hidden>
+  <div class="pp-modal-card" role="dialog" aria-modal="true" aria-label="Install instructions">
+    <div class="pp-modal-head">
+      <span>Install @local/soccer-guess</span>
+      <button class="pp-modal-close" id="pp-modal-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="pp-modal-body">
+      <ol>
+        <li>Open DeepSeek Harness and go to <strong>Plugins</strong> (the Plugin Manager).</li>
+        <li>Choose <strong>Add plugin</strong> and paste this plugin's install spec (the repository URL with its subdirectory):</li>
+      </ol>
+      <pre><code>github:anvo007/soccer-guess#path:/plugins/soccer-guess-bundle</code></pre>
+      <p class="pp-muted">The repository itself lives at <code>https://github.com/anvo007/soccer-guess</code>; the spec selects <code>plugins/soccer-guess-bundle/</code> inside the workspace.</p>
+      <p><a href="https://github.com/anvo007/soccer-guess" target="_blank" rel="noopener">View the source on GitHub ↗</a></p>
+    </div>
+  </div>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+window.__ppGameModule = null;
+window.__ModuleLoader__ = { load: function (def) { window.__ppGameModule = def; } };
+</script>
+<script src="./game.js"></script>
+<script>
+(function () {
+  'use strict';
+  var gameRoot = document.getElementById('pp-game');
+  function fail(message) {
+    gameRoot.textContent = '';
+    var box = document.createElement('div');
+    box.className = 'pp-error';
+    box.textContent = message;
+    gameRoot.appendChild(box);
+  }
+  var modal = document.getElementById('pp-modal');
+  function closeModal() { modal.hidden = true; }
+  document.getElementById('pp-install').addEventListener('click', function () { modal.hidden = false; });
+  document.getElementById('pp-modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeModal(); });
+  try {
+    if (!window.React || !window.ReactDOM) {
+      fail('React could not be loaded from the CDN. Check the connection and reload the page.');
+      return;
+    }
+    var module = window.__ppGameModule;
+    if (!module || typeof module.factory !== 'function') {
+      fail('The plugin script did not register with the module loader.');
+      return;
+    }
+    var React = window.React;
+    var plugin;
+    try {
+      plugin = module.factory(function require(name) {
+        if (name === 'react') return React;
+        throw new Error('the pages runtime only provides "react" (requested "' + name + '")');
+      });
+    } catch (err) {
+      fail('The plugin factory failed: ' + (err && err.message ? err.message : String(err)));
+      return;
+    }
+    var dictionaries = Object.create(null);
+    var main = null;
+    // Minimal locale store mirroring the Harness LocaleFace: a snapshot
+    // carries the active language plus a revision that bumps on every change
+    // (React useSyncExternalStore reads the revision and re-renders), and
+    // bound translators interpolate {param} placeholders like the real
+    // service does.
+    var localeRevision = 0;
+    var localeListeners = [];
+    function browserLanguage() {
+      var language = String((typeof navigator !== 'undefined' && navigator.language) || 'en').toLowerCase();
+      return { language: language, base: language.split('-')[0] };
+    }
+    function resolveActiveLocale() {
+      var nav = browserLanguage();
+      for (var ns in dictionaries) {
+        var dict = dictionaries[ns] || {};
+        if (dict[nav.language]) return nav.language;
+        if (dict[nav.base]) return nav.base;
+        if (dict.en) return 'en';
+      }
+      return nav.base;
+    }
+    var localeSnapshot = { active: resolveActiveLocale(), revision: 0 };
+    function publishLocale() {
+      localeRevision += 1;
+      localeSnapshot = { active: resolveActiveLocale(), revision: localeRevision };
+      var pending = localeListeners.slice();
+      for (var i = 0; i < pending.length; i += 1) {
+        try { pending[i](); } catch (err) { /* a crashing subscriber must not break the page */ }
+      }
+    }
+    var ctx = {
+      // The Harness runtime drains generator effects (yielded disposables are
+      // tracked for cleanup). The page shim only needs the body to run, so a
+      // generator result is advanced to completion; plain results run as-is.
+      effect: function (fn) {
+        var result = fn();
+        if (result !== null && typeof result === 'object' && typeof result.next === 'function') {
+          var step = result.next();
+          while (step && !step.done) step = result.next();
+        }
+      },
+      locale: {
+        register: function (ns, dict) {
+          dictionaries[ns] = dict || {};
+          publishLocale();
+        },
+        bind: function (ns) {
+          return function (key, params) {
+            var nav = browserLanguage();
+            var dict = dictionaries[ns] || {};
+            var table = dict[nav.language] || dict[nav.base] || dict.en;
+            var common = dictionaries.common || {};
+            var template;
+            if (table && Object.prototype.hasOwnProperty.call(table, key)) template = table[key];
+            else if (ns !== 'common' && Object.prototype.hasOwnProperty.call(common, key)) template = common[key];
+            else template = key;
+            if (!params) return template;
+            // Backslashes are doubled: this regex lives inside the template
+            // literal that builds the page, so \{ / \w must survive to the
+            // generated script as \{ / \w regex escapes.
+            return String(template).replace(/\{(\w+)\}/g, function (match, name) {
+              return Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match;
+            });
+          };
+        },
+        // LocaleFace subscribe/getSnapshot pair.
+        subscribe: function (fn) {
+          localeListeners.push(fn);
+          return function () {
+            var index = localeListeners.indexOf(fn);
+            if (index !== -1) localeListeners.splice(index, 1);
+          };
+        },
+        getSnapshot: function () {
+          return localeSnapshot;
+        },
+      },
+      slots: {
+        inject: function (name, fn) { fn(); },
+        register: function (desc, Component) {
+          if (desc && desc.name === 'main' && typeof Component === 'function') {
+            main = { desc: desc, Component: Component };
+          }
+        },
+      },
+    };
+    try {
+      plugin.apply(ctx);
+    } catch (err) {
+      fail('The plugin could not start: ' + (err && err.message ? err.message : String(err)));
+      return;
+    }
+    if (!main) {
+      fail('The plugin did not register a main panel, so there is nothing to play here.');
+      return;
+    }
+    var props = {};
+    try {
+      props = (main.desc && typeof main.desc.inject === 'function' ? main.desc.inject() : null) || {};
+    } catch (err) {
+      props = {};
+    }
+    window.ReactDOM.createRoot(gameRoot).render(React.createElement(main.Component, props));
+  } catch (err) {
+    fail('Unexpected error while starting the game: ' + (err && err.message ? err.message : String(err)));
+  }
+})();
+</script>
+</body>
+</html>

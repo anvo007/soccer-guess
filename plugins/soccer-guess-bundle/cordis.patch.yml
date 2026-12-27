@@ -1,0 +1,4 @@
+- insert:
+    - id: soccer-guess
+      name: '@local/soccer-guess'
+      config: {}

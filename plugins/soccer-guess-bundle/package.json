@@ -1,6 +1,12 @@
 {
   "name": "@local/soccer-guess",
   "version": "1.0.0",
+  "description": "Guess the footballer from clues — a playable soccer game for DeepSeek Harness.",
+  "keywords": [
+    "game",
+    "soccer",
+    "football"
+  ],
   "private": true,
   "type": "module",
   "exports": {

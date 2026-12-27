@@ -26,9 +26,16 @@ Guess the footballer from clues — a playable soccer game for DeepSeek Harness.
 - **Directory:** `plugins/soccer-guess-bundle/`
 - **Type:** Web panel bundle (Host + Client) · game
 - **Install:** `github:anvo007/soccer-guess#path:/plugins/soccer-guess-bundle`
+- **Playable page:** https://anvo007.github.io/soccer-guess/games/soccer-guess-bundle/index.html
 
 ## Workspace layout
 
+- docs/
+  - games/
+    - soccer-guess-bundle/
+      - game.js
+      - index.html
+  - index.html
 - plugins/
   - soccer-guess-bundle/
     - locale/

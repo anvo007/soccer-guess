@@ -1,5 +1,7 @@
 # anvo007/soccer-guess
 
+Guess the footballer from clues — a playable soccer game for DeepSeek Harness.
+
 A pnpm workspace of DeepSeek Harness plugin bundles. Every folder under `plugins/` is an independent bundle package: it carries its own `package.json` (declaring `dsh.bundle.patch`), its `cordis.patch.yml`, and its sources.
 
 ## Install a plugin with DeepSeek Harness
@@ -19,14 +21,14 @@ Each plugin installs from this repository with the repository URL plus a `#path:
 
 ### @local/soccer-guess v1.0.0
 
+Guess the footballer from clues — a playable soccer game for DeepSeek Harness.
+
 - **Directory:** `plugins/soccer-guess-bundle/`
-- **Type:** Web panel bundle (Host + Client)
+- **Type:** Web panel bundle (Host + Client) · game
 - **Install:** `github:anvo007/soccer-guess#path:/plugins/soccer-guess-bundle`
 
 ## Workspace layout
 
-- docs/
-  - index.html
 - plugins/
   - soccer-guess-bundle/
     - locale/
